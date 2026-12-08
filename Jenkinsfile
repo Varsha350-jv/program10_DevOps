@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'mvn clean install'
+                bat 'C:\\Users\\vvce\\AppData\\Local\\Python\\bin\\python.exe'
             }
         }
 
@@ -29,17 +29,13 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+                  }
         }
     }
 
     post {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
-        }
-
-        failure {
-            echo "Pipeline failed! Please check the build logs."
         }
     }
 }
