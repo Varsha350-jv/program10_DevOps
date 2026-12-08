@@ -1,4 +1,9 @@
-FROM python:3.11-slim
+
+FROM eclipse-temurin:17-jdk
+
 WORKDIR /app
-COPY app.py .
-CMD ["python", "app.py"]
+
+COPY target/*.jar app.jar
+
+CMD ["java", "-jar", "app.jar"]
+
